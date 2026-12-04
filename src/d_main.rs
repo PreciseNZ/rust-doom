@@ -1,0 +1,60 @@
+const BGCOLOR: i32 = 7;
+const FGCOLOR: i32 = 8;
+
+use crate::doomdef::skill_t;
+use crate::doomstat;
+
+use crate::dstrings;
+use crate::sounds;
+
+use crate::s_sound;
+use crate::v_video;
+use crate::w_wad;
+use crate::z_zone;
+
+use crate::f_finale;
+use crate::f_wipe;
+
+use crate::m_argv;
+use crate::m_menu;
+use crate::m_misc;
+
+use crate::i_sound;
+use crate::i_system;
+use crate::i_video;
+
+use crate::g_game;
+
+use crate::am_map;
+use crate::hu_stuff;
+use crate::st_stuff;
+use crate::wi_stuff;
+
+use crate::p_setup;
+
+fn doom_loop() {}
+
+const MAXWADFILES: i32 = 20;
+const wadfiles: Vec<String> = Vec::new();
+const devparm: bool = false;
+const nomonsters: bool = false;
+const respawnparm: bool = false;
+const fastparm: bool = false;
+const drone: bool = false;
+const singletics: bool = false;
+
+const inhelpscreens: bool = false;
+const startskill: skill_t = skill_t::sk_medium;
+const startepisode: i32 = 0;
+const startmap: i32 = 0;
+const autostart: bool = false;
+const debugfile: String = String::new();
+const advancedemo: bool = false;
+
+const wadfile: String = String::new();
+const mapdir: String = String::new();
+const basedefault: String = String::new();
+
+pub fn doom_main() {
+    println!("In doom main.");
+}
