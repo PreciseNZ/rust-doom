@@ -5,3 +5,6 @@ edition = "2024"
 
 [dependencies]
 env = "1.0.1"
+
+[build]
+rustflags = ["-A", "warnings"]

@@ -7,6 +7,9 @@ use crate::doomstat;
 use crate::dstrings;
 use crate::sounds;
 
+use crate::d_event::event_t;
+use crate::d_ticcmd::ticcmd_t;
+
 use crate::s_sound;
 use crate::v_video;
 use crate::w_wad;
@@ -54,6 +57,12 @@ const advancedemo: bool = false;
 const wadfile: String = String::new();
 const mapdir: String = String::new();
 const basedefault: String = String::new();
+
+pub fn D_CheckNetGame() {}
+
+pub fn D_ProcessEvents() {}
+
+pub fn G_BuildTiccmd(cmd: ticcmd_t) {}
 
 pub fn doom_main() {
     println!("In doom main.");

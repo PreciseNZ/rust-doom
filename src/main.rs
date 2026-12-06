@@ -1,4 +1,6 @@
+mod d_event;
 mod d_main;
+mod d_ticcmd;
 mod doomdef;
 mod doomstat;
 
