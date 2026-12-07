@@ -1,42 +1,57 @@
 mod d_event;
-mod d_main;
 mod d_ticcmd;
 mod doomdef;
 mod doomstat;
-
-mod dstrings;
-mod sounds;
-
-mod s_sound;
-mod v_video;
-mod w_wad;
-mod z_zone;
-
-mod f_finale;
-mod f_wipe;
-
 mod m_argv;
-mod m_menu;
-mod m_misc;
+mod wad_store;
 
-mod i_sound;
-mod i_system;
-mod i_video;
+use std::fs;
+use std::io;
+use std::path::Path;
 
-mod g_game;
+use crate::doomdef::{game_mission_t, game_mode_t, skill_t};
+use crate::doomstat::{gamemission, language, modifiedgame};
+use crate::m_argv::check_param;
+use crate::wad_store::WadStore;
 
-mod am_map;
-mod hu_stuff;
-mod st_stuff;
-mod wi_stuff;
+fn main() -> std::io::Result<()> {
+    let p: i32 = 0;
+    let file: String = String::new();
 
-mod p_setup;
-// mod r_local;
+    // Load game mode and WAD file.
+    let gamemode = game_mode_t::registered;
+    let wadfile = WadStore::load("doom.wad")?;
+    let header_id: Option<[u8; 4]> =
+        wadfile.with_bytes(|b| b.get(0..4).and_then(|slice| slice.try_into().ok()));
+    println!("WAD header: {:?}", header_id);
 
-use crate::d_main::doom_main;
-
-fn main() {
-    let _argv: Vec<String> = env::args().collect();
-
-    doom_main();
+    let nomonsters = check_param("-nomonsters");
+    let respawnparm = check_param("-respawn");
+    let fastparm = check_param("-fast");
+    let devparm = check_param("-devparm");
+    let mut deathmatch: u8 = 0;
+    if (check_param("-altdeath") > 0) {
+        deathmatch = 2;
+    }
+    if check_param("-deathmatch") > 0 {
+        deathmatch = 1;
+    }
+    match gamemode {
+        game_mode_t::retail => {
+            println!("The Ultimate DOOM Startup");
+        }
+        game_mode_t::shareware => {
+            println!("DOOM Shareware Startup");
+        }
+        game_mode_t::registered => {
+            println!("DOOM Registered Startup");
+        }
+        game_mode_t::commercial => {
+            println!("DOOM 2: Hell on Earth");
+        }
+        _ => {
+            println!("Public DOOM");
+        }
+    }
+    Ok(())
 }
