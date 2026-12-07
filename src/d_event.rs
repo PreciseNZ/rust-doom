@@ -1,10 +1,8 @@
-use std::sync::Mutex;
-
 const MAXEVENTS: usize = 64;
-static events: Mutex<[event_t; MAXEVENTS]> = Mutex::new([event_t::new(); MAXEVENTS]);
-const eventhead: i32 = 0;
-const eventtail: i32 = 0;
-const gameaction: gameaction_t = gameaction_t::ga_nothing;
+pub const events: Vec<event_t> = Vec::new();
+pub const eventhead: i32 = 0;
+pub const eventtail: i32 = 0;
+pub const gameaction: gameaction_t = gameaction_t::ga_nothing;
 
 #[derive(Copy, Clone)]
 pub enum evtype_t {
