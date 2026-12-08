@@ -1,18 +1,14 @@
-mod d_event;
-mod d_ticcmd;
 mod doomdef;
 mod doomstat;
+mod event_handler;
 mod m_argv;
 mod wad_store;
 
-use std::fs;
-use std::io;
-use std::path::Path;
-
 use crate::doomdef::{game_mission_t, game_mode_t, skill_t};
 use crate::doomstat::{gamemission, language, modifiedgame};
+use crate::event_handler::{Event, Events};
 use crate::m_argv::check_param;
-use crate::wad_store::WadStore;
+use crate::wad_store::{WadHeader, WadStore};
 
 fn main() -> std::io::Result<()> {
     let p: i32 = 0;
@@ -21,10 +17,11 @@ fn main() -> std::io::Result<()> {
     // Load game mode and WAD file.
     let gamemode = game_mode_t::registered;
     let wadfile = WadStore::load("doom.wad")?;
-    let header_id: Option<[u8; 4]> =
-        wadfile.with_bytes(|b| b.get(0..4).and_then(|slice| slice.try_into().ok()));
-    println!("WAD header: {:?}", header_id);
+    if let Some(header) = wadfile.header() {
+        println!("{ :?}", header);
+    }
 
+    let events = Events::new();
     let nomonsters = check_param("-nomonsters");
     let respawnparm = check_param("-respawn");
     let fastparm = check_param("-fast");
@@ -55,3 +52,5 @@ fn main() -> std::io::Result<()> {
     }
     Ok(())
 }
+
+fn D_ProcessEvents() {}

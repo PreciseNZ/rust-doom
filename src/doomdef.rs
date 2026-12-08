@@ -5,7 +5,38 @@
 // const SCREENHEIGHT: i32 = 200;
 // const MAXPLAYERS: i32 = 4;
 // const TICRATE: i32 = 35;
-//
+
+// Key binds
+const KEY_RIGHTARROW: u16 = 174;
+const KEY_LEFTARROW: u16 = 172;
+const KEY_UPARROW: u16 = 173;
+const KEY_DOWNARROW: u16 = 175;
+const KEY_ESCAPE: u16 = 27;
+const KEY_ENTER: u16 = 13;
+const KEY_TAB: u16 = 9;
+const KEY_F1: u16 = 187;
+const KEY_F2: u16 = 188;
+const KEY_F3: u16 = 189;
+const KEY_F4: u16 = 190;
+const KEY_F5: u16 = 191;
+const KEY_F6: u16 = 192;
+const KEY_F7: u16 = 193;
+const KEY_F8: u16 = 194;
+const KEY_F9: u16 = 195;
+const KEY_F10: u16 = 196;
+const KEY_F11: u16 = 215;
+const KEY_F12: u16 = 216;
+
+const KEY_BACKSPACE: u16 = 127;
+const KEY_PAUSE: u16 = 255;
+
+const KEY_EQUALS: u16 = 61;
+const KEY_MINUS: u16 = 45;
+
+const KEY_RSHIFT: u16 = 182;
+const KEY_RCTRL: u16 = 157;
+const KEY_RALT: u16 = 184;
+
 #[derive(PartialEq)]
 pub enum game_mode_t {
     shareware,
